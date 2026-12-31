@@ -9,7 +9,7 @@ Independent research workbench for structured, traceable and reproducible scient
 ## Verified evidence
 - Authentic, rights-checked **683 NIR spectra / 239,733 numerical points** from sensAIfood Grainit (CC BY 4.0), original checksum matched.
 - 38 automated regression tests passing with 97% overall statement coverage (97% core parser; 92% local store), including property-based, concurrent idempotency, format, numerical and local API tests.
-- 21 normalized organization-scoped PostgreSQL tables; local actual PostgreSQL-compatible PGlite isolation assertions passed. Hosted Supabase not yet verified.
+- 21 normalized organization-scoped PostgreSQL tables; local actual PostgreSQL-compatible PGlite isolation assertions passed. Provider-neutral PostgreSQL migration also passes local isolation assertions; hosted database still pending.
 - 15 public research views; source provenance, sample filtering, selected original spectral rows, processing, PCA/clustering, model fold results, flags, exports and browser-local review.
 - No synthetic points presented as authentic data.
 
@@ -33,9 +33,9 @@ npm ci
 npm run check
 npm run build
 npm run dev
-node ../scripts/test-db.mjs
+node ../scripts/test-postgres.mjs
 ```
-Regenerating evidence updates frontend/public/evidence.json; rebuild the frontend to publish it.
+Regenerating evidence updates frontend/public/evidence.json; rebuild the frontend to publish it. For the independent PostgreSQL migration and corpus round-trip see [PostgreSQL deployment guide](docs/postgres-deployment.md).
 
 ## Scope
 The full brief is a multi-phase engineering programme, not complete. NIST has SRD copyright restrictions; no redistribution without permission. Additional real Raman/XRF/FTIR, compressed JCAMP variants and production scientific/ML validation remain open. The public frontend exclusively serves a static, rights-cleared snapshot and browser-local operations. Local FastAPI/Streamlit are **not** deployed on Cloudflare. No production multitenant auth integration or certification is represented. No paid service authorized by this release.

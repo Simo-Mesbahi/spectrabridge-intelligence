@@ -24,3 +24,4 @@ jobs:
       - run: npm run check && npm run build
         working-directory: frontend
       - run: node scripts/test-db.mjs
+      - run: node scripts/test-postgres.mjs
