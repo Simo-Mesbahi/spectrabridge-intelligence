@@ -1,0 +1,40 @@
+{
+  "dataset": "SYNTHETIC ONLY",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "logical_cpus_visible": 9
+  },
+  "method": "per-file JSON parse + SNV, sequential; tracemalloc Python allocations, not process RSS",
+  "runs": [
+    {
+      "files": 10,
+      "points": 3510,
+      "wall_seconds": 0.023410064000017883,
+      "files_per_second": 427.16670915518904,
+      "latency_ms_p50": 1.6066819999878135,
+      "latency_ms_p95": 5.750041299972961,
+      "python_peak_bytes": 58539
+    },
+    {
+      "files": 100,
+      "points": 35100,
+      "wall_seconds": 0.146238368000013,
+      "files_per_second": 683.8150710215195,
+      "latency_ms_p50": 1.309097499984091,
+      "latency_ms_p95": 2.701837350002733,
+      "python_peak_bytes": 53963
+    },
+    {
+      "files": 1000,
+      "points": 351000,
+      "wall_seconds": 1.5888972329998978,
+      "files_per_second": 629.3673242239603,
+      "latency_ms_p50": 1.310244500018598,
+      "latency_ms_p95": 3.1371170500960925,
+      "python_peak_bytes": 77183
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"name":"spectrabridge-intelligence","private":true,"version":"0.1.0","type":"module","scripts":{"build":"vite build","dev":"vite","check":"tsc --noEmit"},"dependencies":{"react":"19.3.1","react-dom":"19.3.1","i18next":"25.8.13"},"devDependencies":{"vite":"8.4.6","typescript":"5.9.3","@types/react":"19.2.14","@types/react-dom":"19.2.3","@electric-sql/pglite":"0.3.15"}}

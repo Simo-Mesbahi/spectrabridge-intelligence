@@ -1,0 +1,11 @@
+# Architecture and security
+
+Public Cloudflare Pages frontend (React, TypeScript, Vite, i18next): static snapshot of CC BY Grainit data; no privileged key, no remote-write API, no public Python. Browser import is a bounded structural XY inspection only; the server-side scientific parser has separate stricter rules. Public app exposes fifteen research views, with browser-local reviews and export; no lab multi-user claims.
+
+Local Python/FastAPI + Streamlit: single trusted user, localhost only. Parser registry accepts explicit profiles, validates shape, monotonic axis, finite values, factors, units (Pint) and resource budgets. Bronze is content-addressed bytes, Silver is validated Arrow/Parquet, Gold immutable processing results with parameters and parent hash. SQLite WAL catalogue serializes concurrent same-hash ingestion; invalid input quarantined with reason. A separate Grainit adapter stores the authentic ZIP and normalizes matrix rows to linked spectra. Local catalog is not an enterprise auth boundary.
+
+PostgreSQL migration defines 21 organization-scoped tables using UUIDs, composite tenant foreign keys, least-privilege grants and RLS. Membership managed by trusted operator; readers restricted to their organization, scientific registration restricted to owner/scientist, reviews to owner/reviewer. Raw data, derived data and audit logs have no direct client write permission. Private Storage buckets and read policy with first object path segment matching tenant ID. Local PGlite test uses auth/storage stubs with actual PostgreSQL RLS execution; hosted Supabase auth/storage and backup/restore not tested.
+
+Important limits: laboratory isolation within one organization is not yet enforced; organizations are the current tenant boundary. No remote ingestion transaction service or audit hash chain yet. No security certification. Do not expose local API directly; attach a verified auth/rate-limited backend before multitenant use.
+
+Local test execution: migration + six assertions passed with PGlite. Test includes two organizations/users, read isolation, cross-tenant insert denial, self-escalation denial, cross-tenant FK denial, viewer write denial. This is not hosted Supabase end-to-end validation.

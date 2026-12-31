@@ -1,0 +1,267 @@
+{
+  "source": {
+    "url": "https://zenodo.org/records/15838272/files/sensAIfood_Grainit.zip?download=1",
+    "record": "https://zenodo.org/records/15838272",
+    "doi": "10.5281/zenodo.15838272",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "sensAIfood (IG19145), Paolo Berzaghi (University of Padua / GRAINIT); Dário Passos (curation); 2025, v1, DOI 10.5281/zenodo.15838272, CC BY 4.0.",
+    "version": "1",
+    "acquired": "2026-12-31",
+    "archive_sha256": "8948c63b1cdb6af8a824cc3570094ad1f43410c9ff6b306a9f670c0ee0f875b9",
+    "published_md5": "c90367e4d260943c7076cb3e0409da3a",
+    "license_evidence": "https://api.datacite.org/dois/10.5281/zenodo.15838272"
+  },
+  "files": [
+    {
+      "filename": "Barley_sensAIfood_Grainit.csv",
+      "sha256": "711b846645bc2894762c64204fee60ee7b9b4301b8e1414c3a935e1cd36beb59",
+      "metadata_filename": "Barley_sensAIfood_Grainit_metadata.xlsx",
+      "metadata_sha256": "74ca847709665e72b396b06ffcc46266cdf5d4d1e94d09be1d37ed068a68bdf3",
+      "rows": 86,
+      "points_each": 351,
+      "metadata": {
+        "Spectrometer Make/Model   ": "AuroraNIR",
+        "Wavelength Range (nm)": "950-1650 nm",
+        "Spectral Resolution (nm)": "2 nm",
+        "Number of Scans per Spectrum": "800",
+        "Grain Type": "Barley grains",
+        "Variety": "Unknown",
+        "Origin (country)": "Italy, France",
+        "Year": "2017, 2021",
+        "Reference Method Protein": "Infratec (Italy), Oven for the other countries",
+        "Reference Method Moisture": "Infratec (Italy), Kjeldahl for the other countries",
+        "Units for Protein": "% as is",
+        "Units for Moisture": "%",
+        "Reference for moisture ": "% as is",
+        "Citation": "sensAIfood (Paolo Berzaghi, GRAINIT)",
+        "Autorship": "Paolo Berzaghi",
+        "Detector Type ": "Diode Array InGaAs, Resolution (FWHM) 8 nm (Wavelength accuracy 1 nm)",
+        "Geometry": "30° Reflectance (Stray light < 0.1 % (10 mm water @1405 nm with halogen lamp)",
+        "Optical Reference Material": "Internal R99",
+        "Software Used for Acquisition ": "Inprocess"
+      }
+    },
+    {
+      "filename": "Corn_sensAIfood_Grainit.csv",
+      "sha256": "cefa4166bb19e0c4f7a5c7093a2c2c1329686e255b863d41e0f1ff8341466714",
+      "metadata_filename": "Corn_sensAIfood_Grainit_metadata.xlsx",
+      "metadata_sha256": "f794af0a5dbb97823aba6654f727e3cbf70f6ab0836fe67ca9927be0e271ec26",
+      "rows": 187,
+      "points_each": 351,
+      "metadata": {
+        "Spectrometer Make/Model   ": "AuroraNIR",
+        "Wavelength Range (nm)": "950-1650 nm",
+        "Spectral Resolution (nm)": "2 nm",
+        "Number of Scans per Spectrum": "800",
+        "Grain Type": "Corn grain",
+        "Variety": "Unknown",
+        "Origin (country)": "Italy, France",
+        "Year": "2016, 2017, 2021",
+        "Reference Method Protein": "Infratec (Italy), Oven for the other countries",
+        "Reference Method Moisture": "Infratec (Italy), Kjeldahl for the other countries",
+        "Units for Protein": "% as is",
+        "Units for Moisture": "%",
+        "Reference for moisture ": "% as is",
+        "Citation": "sensAIfood (Paolo Berzaghi, GRAINIT)",
+        "Autorship": "Paolo Berzaghi",
+        "Detector Type ": "Diode Array InGaAs, Resolution (FWHM) 8 nm (Wavelength accuracy 1 nm)",
+        "Geometry": "30° Reflectance (Stray light < 0.1 % (10 mm water @1405 nm with halogen lamp)",
+        "Optical Reference Material": "Internal R99",
+        "Software Used for Acquisition ": "Inprocess"
+      }
+    },
+    {
+      "filename": "Wheat_sensAIfood_Grainit.csv",
+      "sha256": "2dafad579c74492b36acf46abd1cf13cd7a10d6f0dbd2cbc8104f3c000802d0b",
+      "metadata_filename": "Wheat_sensAIfood_Grainit_metadata.xlsx",
+      "metadata_sha256": "eca2bf5ac962ea4b6c6f272dae7b8af77273e17b2445ff341f5fa6b976f13646",
+      "rows": 410,
+      "points_each": 351,
+      "metadata": {
+        "Spectrometer Make/Model   ": "AuroraNIR",
+        "Wavelength Range (nm)": "950-1650 nm",
+        "Spectral Resolution (nm)": "2 nm",
+        "Number of Scans per Spectrum": "800",
+        "Grain Type": "Wheat",
+        "Variety": "Unknown",
+        "Origin (country)": "Italy, Russia, France",
+        "Year": "2016, 2017, 2020, 2021",
+        "Reference Method Protein": "Infrattec (Italy), Oven for the other countries",
+        "Reference Method Moisture": "Infrattec (Italy), Kjeldahl for the other countries",
+        "Units for Protein": "% as is",
+        "Units for Moisture": "%",
+        "Reference for moisture ": "% as is",
+        "Citation": "sensAIfood (Paolo Berzaghi, GRAINIT)",
+        "Autorship": "Paolo Berzaghi",
+        "Detector Type ": "Diode Array InGaAs, Resolution (FWHM) 8 nm (Wavelength accuracy 1 nm)",
+        "Geometry": "30° Reflectance (Stray light < 0.1 % (10 mm water @1405 nm with halogen lamp)",
+        "Optical Reference Material": "Internal R99",
+        "Software Used for Acquisition ": "Inprocess"
+      }
+    }
+  ],
+  "pca_variance": [
+    0.8875976502424406,
+    0.10165552715949977
+  ],
+  "model": {
+    "groups": 5,
+    "folds": 5,
+    "models": {
+      "dummy": {
+        "balanced_accuracy": {
+          "mean": 0.6333333333333333,
+          "folds": [
+            0.5,
+            0.3333333333333333,
+            0.3333333333333333,
+            1.0,
+            1.0
+          ]
+        },
+        "f1_macro": {
+          "mean": 0.5435474749211855,
+          "folds": [
+            0.41437308868501527,
+            0.09178743961352658,
+            0.21157684630738524,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "logistic": {
+        "balanced_accuracy": {
+          "mean": 0.8129685534591194,
+          "folds": [
+            0.9375,
+            1.0,
+            0.7873427672955975,
+            0.34,
+            1.0
+          ]
+        },
+        "f1_macro": {
+          "mean": 0.804829972616368,
+          "folds": [
+            0.9540767386091127,
+            1.0,
+            0.8163417811891448,
+            0.2537313432835821,
+            1.0
+          ]
+        }
+      },
+      "svm": {
+        "balanced_accuracy": {
+          "mean": 0.6816007164938249,
+          "folds": [
+            0.7366071428571428,
+            0.9265536723163842,
+            0.7248427672955975,
+            0.02,
+            1.0
+          ]
+        },
+        "f1_macro": {
+          "mean": 0.6809059842709861,
+          "folds": [
+            0.7721272626430696,
+            0.8737628384687208,
+            0.7390319771058853,
+            0.0196078431372549,
+            1.0
+          ]
+        }
+      },
+      "random_forest": {
+        "balanced_accuracy": {
+          "mean": 0.5818534908473176,
+          "folds": [
+            0.7935720875065894,
+            0.9265536723163842,
+            0.7185534591194968,
+            0.0,
+            0.47058823529411764
+          ]
+        },
+        "f1_macro": {
+          "mean": 0.5500235440103869,
+          "folds": [
+            0.8270359777209093,
+            0.8737628384687208,
+            0.7293189038623044,
+            0.0,
+            0.32
+          ]
+        }
+      }
+    },
+    "grouping_warning": "Groups must encode connected sample/batch/instrument membership; user must validate independence."
+  },
+  "quality_issues": [
+    {
+      "sample": "wheat:2",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:4",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:6",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:8",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:9",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:10",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:11",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:12",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:13",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:14",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:28",
+      "issue": "Zero moisture reference; retained, review before regression"
+    },
+    {
+      "sample": "wheat:146",
+      "issue": "Zero moisture reference; retained, review before regression"
+    }
+  ],
+  "metrics": {
+    "spectra": 683,
+    "points": 239733,
+    "sources": 1,
+    "groups": 5,
+    "parse_pipeline_seconds": 0.965549454999973
+  },
+  "limitations": [
+    "One reported spectrometer model, serial/lot identifiers unavailable; instrument-separated validation not possible.",
+    "Country/year grouping is a proxy, not proof of batch independence.",
+    "Reflectance axis inferred from the source example notebook; 2 nm is grid spacing, detector FWHM reported as 8 nm.",
+    "Zero moisture values are not corrected or imputed.",
+    "PCA/clusters are exploratory and trained on the full dataset."
+  ]
+}
