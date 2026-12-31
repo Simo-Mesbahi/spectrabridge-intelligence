@@ -7,3 +7,5 @@
 - NL: Open de openbare werkruimte, kies de taal en verken monsters en spectra. De browser controleert alleen de structuur van CSV/JSON. Gebruik lokaal Python voor wetenschappelijke validatie en export.
 
 Translated navigation, major controls and headings are available; original scientific metadata and some explanatory text remain in English. Scientific conventions and units are unchanged.
+
+The production workspace displays Live database / Base connectée (Neon PostgreSQL) and supports selecting any of the 683 qualified NIR spectra. Each non-example spectrum is loaded on demand. Public scientific data are read-only; imports and reviews are not persisted to the cloud.

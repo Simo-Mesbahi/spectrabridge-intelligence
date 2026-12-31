@@ -25,3 +25,5 @@ jobs:
         working-directory: frontend
       - run: node scripts/test-db.mjs
       - run: node scripts/test-postgres.mjs
+      - run: npm ci && npm test && npm run build
+        working-directory: cloud-api

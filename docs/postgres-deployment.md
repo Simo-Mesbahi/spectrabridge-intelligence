@@ -1,23 +1,22 @@
 # Independent PostgreSQL deployment
-## Current state
-Neon PostgreSQL is the preferred replacement for Supabase: the original PostgreSQL schema, scientific relationships, RLS and transaction semantics are retained. A new, dedicated free-plan project is required. No hosted Neon project, connection, storage or production authentication is currently provisioned; Cloudflare Pages still serves the verified snapshot. The existing Supabase migration remains historical reference only. Do not apply any migration to an unrelated database.
 
-## Validated local workflow
+Neon PostgreSQL 17 is the deployed database, replacing the planned Supabase service. A dedicated project `spectrabridge-intelligence` runs in Frankfurt, with a production and validation branch, on the verified Neon Free plan. No other project was modified. Do not apply this migration to an unrelated database.
+
+## Reproducible corpus and migrations
 ```bash
 cd frontend && npm ci && cd ..
 node scripts/test-postgres.mjs
-PYTHONPATH=. python scripts/grainit.py # rights-checked source; verify published checksum
+PYTHONPATH=. python scripts/grainit.py  # rights-checked source; verify published checksum
 python scripts/prepare-postgres-corpus.py
 node scripts/import-postgres-corpus.mjs
+python scripts/prepare-neon-seed.py
+cd cloud-api && npm ci && npm test && npm run build
 ```
-Measured locally (PGlite PostgreSQL engine): schema and isolation checks passed; all 683 spectra and 239,733 float64 values exactly round-tripped; the second identical seed added zero duplicate spectra. Corpus SHA-256 in this execution: `146c5954635695874d3c87b1ed5bdf39dbe1895039f7eb935adb8060123b3ac9`. The analytical report includes environment-specific timing and may differ on reproduction.
+Apply the versioned SQL migration to a new dedicated branch; validate before applying to production. After creating the research schema, import `01-setup.json` statements, `02-samples-*.sql`, then `03-spectra-*.sql`, using bounded transactions, and compare the numerical fingerprints in `expected.json` to the hosted database. Never import an unqualified source. The local corpus is ignored by Git; the original licensed data can be reproduced from the source register.
+
+Deploy the bundled `cloud-api/dist/index.mjs` as a Neon Function (Node.js 24) with a server-only `RESEARCH_DATABASE_URL` using the dedicated SELECT-only research login. Do not use the injected owner connection or commit a URL with credentials. The frontend points to the deployed invocation URL in `frontend/src/api.ts`. Static Cloudflare Pages production deployment excludes `evidence.json` (it remains a local-development fixture) and includes the versioned CSP in `frontend/public/_headers`. Use the OpenAPI contract to verify all routes before publishing.
 
 ## Security boundary
-The migration defines a NOLOGIN, NOBYPASSRLS `spectrabridge_api` role, a provider-neutral private identity mapping, and a separate NOLOGIN `spectrabridge_public_reader` role with SELECT only in the dedicated public research schema. The public role cannot read private laboratory tables. The API role requires a trusted server to verify token claims and set the transaction-local user identity from the mapping, not from the request body. Never expose this role, direct SQL access, owner credentials, or the session context setter to a browser. No production authentication is implied by the local RLS tests. No cloud storage is provisioned.
+The migration defines a NOLOGIN, NOBYPASSRLS `spectrabridge_api` role and a provider-neutral private identity mapping, plus a separate NOLOGIN research reader role. The online public reader is a distinct SELECT-only Neon login scoped to research. Live checks verified that it lacks private schema usage, private-table SELECT, write permissions and RLS bypass. The private API role requires a trusted server to verify token claims and set transaction-local identity; never expose this role or direct SQL access to the browser. The hosted private identity flow is not connected. Public imports/reviews remain local.
 
-## Hosted deployment gates
-1. Connect a dedicated Neon account and verify actual free plan and hard usage limits; never start a paid subscription or alter an existing database.
-2. Create a new project and database, apply the migration as its owner, provision only necessary server-side runtime roles.
-3. Load the qualified corpus in a transaction; repeat seed idempotently, verify exact sample counts and all numerical values against the checksum-verified local corpus.
-4. Connect the public Cloudflare frontend through a bounded read-only API, server-side credentials only; adopt a separately reviewed authentication integration for private labs.
-5. Test hosted RLS, tenant isolation, negative authorization, API, browser, free quotas, performance and restoration before representing production readiness.
+See [hosted validation](neon-validation.md) for verified measurements and remaining limitations.
